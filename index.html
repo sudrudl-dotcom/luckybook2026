@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>생각이 마려워서 글똥을 싸어요 — 행운의 반 문집</title>
+<title>생각이 마려워서 글똥을 쌌어요 — 행운의 반 문집</title>
 <meta name="claude:search" content="3학년 학급 문집을 넘겨 보는 전자책 뷰어입니다. 넓은 화면에서는 두 쪽 펼침으로, 휴대폰에서는 한 쪽씩 책장을 넘기듯 볼 수 있습니다. 아이들의 손글씨 시와 그림, 학급 사진이 담긴 플립북이며, 썸네일로 원하는 쪽으로 바로 이동하고 크게 확대해 읽을 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ header h1 small{font:15px "Gowun Dodum",sans-serif;color:var(--sub);margin-left:
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <header>
-  <h1>생각이 마려워서 글똥을 싸어요<small>2026 행운의 반 문집</small></h1>
+  <h1>생각이 마려워서 글똥을 쌌어요<small>2026 행운의 반 문집</small></h1>
   <button class="ib" id="bZoom" title="크게 보기" aria-label="크게 보기"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></button>
   <button class="ib" id="bGrid" title="모든 쪽 보기" aria-label="모든 쪽 보기"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
   <button class="ib" id="bFull" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -120,7 +120,9 @@ function size(){
   ph=Math.floor(Math.min(H,W/(two?2*R:R)));pw=Math.floor(ph*R);
   book.className=two?'two':'one';
 }
-function img(i){const m=new Image();m.src=src(i);m.alt=label(i);m.draggable=false;return m}
+const LC=[],K=11;
+function get(i){const c=Math.floor(i/K);if(!LC[c])LC[c]=new Promise((res,rej)=>{const t=document.createElement('script');t.src=`book/c${String(c).padStart(2,'0')}.js`;window['__c'+c]=res;t.onerror=()=>{LC[c]=null;rej()};document.head.append(t)});return LC[c].then(a=>a[i%K])}
+function img(i){const m=new Image();m.alt=label(i);m.draggable=false;get(i).then(u=>{m.src=u}).catch(()=>{});return m}
 function slot(i,cls){
   const d=document.createElement('div');d.className='slot '+cls+(i==null?' empty':'');
   d.style.width=pw+'px';d.style.height=ph+'px';if(real(i))d.append(img(i));return d;
@@ -138,7 +140,7 @@ function ui(){
   $('next').disabled=two?spreadOf(cur)===maxS:cur===N-1;
   try{localStorage.setItem('munjip-page',cur)}catch(e){}
 }
-function preload(){for(let d=-3;d<=4;d++){const i=cur+d;if(i>=0&&i<N)new Image().src=src(i)}}
+function preload(){for(let d=-3;d<=6;d++){const i=cur+d;if(i>=0&&i<N)get(i).catch(()=>{})}}
 function face(i,cls){const f=document.createElement('div');f.className='face '+cls;if(real(i))f.append(img(i));else if(i==null)f.style.background='transparent';return f}
 
 function go(dir){
